@@ -1,0 +1,16 @@
+{
+  "name": "tutorarc-live-session",
+  "version": "1.0.0",
+  "description": "TutorArc Live Session Demo",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "uuid": "^9.0.0"
+  }
+}
+

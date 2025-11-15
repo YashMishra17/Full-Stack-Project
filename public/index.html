@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorArc Admin Session</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Admin Panel</h1>
+        </header>
+
+        <button id="startSession" class="btn">START SESSION</button>
+
+        <div id="videoSection" class="video-card hidden">
+            <h2>Admin Video Screen</h2>
+            <video id="adminVideo" controls>
+                <source src="video/sample.mp4" type="video/mp4">
+            </video>
+
+            <p class="session-link-text">Share this link with student:</p>
+            <div id="sessionLink" class="session-link"></div>
+        </div>
+    </div>
+
+    <script>
+    // Wait until DOM is fully loaded
+    document.addEventListener("DOMContentLoaded", () => {
+        const startBtn = document.getElementById("startSession");
+        const videoSection = document.getElementById("videoSection");
+        const sessionLink = document.getElementById("sessionLink");
+
+        startBtn.addEventListener("click", async () => {
+            try {
+                const res = await fetch("/sessions/create", { method: "POST" });
+                if (!res.ok) throw new Error("Server error");
+                const data = await res.json();
+
+                videoSection.classList.remove("hidden");   // Show video section
+                sessionLink.innerText = data.userurl;      // Show session link
+            } catch (err) {
+                console.error("Error starting session:", err);
+                alert("Failed to start session. Check console for details.");
+            }
+        });
+    });
+    </script>
+</body>
+</html>
